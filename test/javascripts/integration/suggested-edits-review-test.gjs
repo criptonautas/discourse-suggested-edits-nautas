@@ -10,9 +10,7 @@ import {
 } from "@ember/test-helpers";
 import { module, test } from "qunit";
 import sinon from "sinon";
-import LiveRegions, {
-  IDLE_ANNOUNCEMENT,
-} from "discourse/components/a11y/live-regions";
+import LiveRegions from "discourse/components/a11y/live-regions";
 import ModalContainer from "discourse/components/modal-container";
 import KeyValueStore from "discourse/lib/key-value-store";
 import { forceMobile } from "discourse/lib/mobile";
@@ -945,10 +943,7 @@ module(
         .includesText("Introduction", "the selected suggestion is untouched");
       assert
         .dom("#a11y-announcements-polite")
-        .hasText(
-          IDLE_ANNOUNCEMENT,
-          "another suggestion's refresh is not announced"
-        );
+        .hasNoText("another suggestion's refresh is not announced");
 
       await click(".suggested-edits-review-modal__nav button");
 
@@ -1305,10 +1300,7 @@ module(
         .doesNotExist("a late result never reopens the review");
       assert
         .dom("#a11y-announcements-polite")
-        .hasText(
-          IDLE_ANNOUNCEMENT,
-          "closed reviews do not announce late refreshes"
-        );
+        .hasNoText("closed reviews do not announce late refreshes");
       assert.strictEqual(
         this.previewRequests.length,
         1,
